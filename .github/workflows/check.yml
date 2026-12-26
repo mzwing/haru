@@ -1,0 +1,132 @@
+name: Check Codebase
+
+on:
+  push:
+    branches:
+      - '**'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+defaults:
+  run:
+    # A custom shell string runs a bare `bash {0}` and only the built-in `bash` shell adds -eo pipefail, so spell it out to make a failing command abort the step
+    shell: devenv shell -- bash -eo pipefail {0}
+
+jobs:
+  check:
+    name: Check Codebase (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@v32
+        with:
+          extra_nix_config: |
+            extra-substituters = https://nix-cache.service.mzwing.eu.org https://devenv.cachix.org
+            extra-trusted-public-keys = nix-cache.service.mzwing.eu.org-1:ZI+74ziFu8O5j5jSAz45VTPo09uLYH7O8F2dBYBQYsk= devenv.cachix.org-1:w1cLUi8dv3hnoSPGAuibQv+f9TZLr6cv/Hm9XgU50cw=
+
+      - name: Install devenv
+        shell: bash
+        run: nix profile add github:cachix/devenv/latest
+
+      - name: Cache Cargo
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            target
+          key: ${{ runner.os }}-cargo-${{ hashFiles('Cargo.lock', 'devenv.lock') }}
+          restore-keys: ${{ runner.os }}-cargo-
+
+      - name: Check formatting, Nix lints, and workflows
+        run: |
+          cargo fmt --all --check
+          git ls-files '*.nix' ':!:Cargo.nix' | xargs alejandra --check
+          for file in $(git ls-files '*.nix' ':!:Cargo.nix'); do
+            statix check "$file"
+          done
+          git ls-files '*.nix' ':!:Cargo.nix' | xargs deadnix --fail
+          actionlint .github/workflows/*.yml
+
+      - name: Check Cargo.nix is up to date
+        run: |
+          crate2nix generate
+          git diff --exit-code Cargo.nix
+
+      - name: Check flake
+        run: nix flake check --no-build --all-systems --no-write-lock-file
+
+      - name: Lint
+        run: |
+          cargo clippy --workspace --all-targets --locked -- \
+            -D warnings \
+            -Z "crate-attr=feature(strict_provenance_lints, non_exhaustive_omitted_patterns_lint, unqualified_local_imports, must_not_suspend)" \
+            -W implicit-provenance-casts \
+            -W non-exhaustive-omitted-patterns \
+            -W unqualified-local-imports \
+            -W must-not-suspend
+
+      - name: Check documentation
+        env:
+          RUSTDOCFLAGS: -D warnings
+        run: cargo doc --workspace --no-deps --document-private-items --locked
+
+      - name: Test
+        run: |
+          cargo nextest run --workspace --locked
+          cargo test --workspace --doc --locked
+
+  # Nix and devenv do not run on Windows, so this job installs the toolchain directly
+  windows:
+    name: Check Codebase (windows-latest)
+    runs-on: windows-latest
+
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@nightly
+        with:
+          components: clippy, rustfmt
+
+      - name: Cache Cargo
+        uses: Swatinem/rust-cache@v2
+        with:
+          cache-on-failure: true
+
+      - name: Check Rust formatting and lints
+        run: |
+          cargo fmt --all --check
+          cargo clippy --workspace --all-targets --locked -- \
+            -D warnings \
+            -Z "crate-attr=feature(strict_provenance_lints, non_exhaustive_omitted_patterns_lint, unqualified_local_imports, must_not_suspend)" \
+            -W implicit-provenance-casts \
+            -W non-exhaustive-omitted-patterns \
+            -W unqualified-local-imports \
+            -W must-not-suspend
+          RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps --document-private-items --locked
+
+      - name: Test
+        run: cargo test --workspace --locked --no-fail-fast

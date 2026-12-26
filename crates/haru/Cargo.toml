@@ -1,0 +1,28 @@
+[package]
+name = "haru"
+authors.workspace = true
+categories.workspace = true
+description.workspace = true
+edition.workspace = true
+keywords.workspace = true
+license.workspace = true
+publish.workspace = true
+readme = "../../README.md"
+repository.workspace = true
+version.workspace = true
+
+[[bin]]
+name = "haru"
+path = "src/main.rs"
+
+[dependencies]
+clap.workspace = true
+haru-core.workspace = true
+jiff.workspace = true
+sys-locale.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

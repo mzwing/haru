@@ -20,7 +20,7 @@ tip: drink water before debugging. the bug can wait, your kidneys cannot.
 haru            summon the cat
 haru --pat      pat Haru (counts toward today's pats)
 haru --feed     feed Haru (counts toward today's feeds)
-haru --status   show mood and today's / total pats & feeds
+haru --status   show mood and today's / total pats & feeds (read-only)
 haru --lang zh  force a language (auto-detected from your locale otherwise)
 haru --version
 haru --help
@@ -33,26 +33,28 @@ you, never decays, and never punishes you for being away.
 
 Haru speaks English, 中文, and 日本語. 
 It picks your language from the system locale automatically; override with `--lang en` / `--lang zh` / `--lang ja`, or the
-`HARU_LANG` environment variable. Each language lives in `assets/lang/<code>/` and is written by hand (not machine-translated) —
+`HARU_LANG` environment variable. Each language lives in `crates/haru-core/assets/lang/<code>/` and is written by hand (not machine-translated) —
 contributions welcome.
 
 ## Fully offline
 
 haru does not touch the network and collects no data. Everything lives on your machine:
 
-- **State (the save file):** `$XDG_STATE_HOME/haru/state.json` (Linux, default
-  `~/.local/state/haru/`); on macOS it falls back to
-  `~/Library/Application Support/cat.haru.haru/state.json`. It's plain JSON — read it,
-  edit it, delete it to start fresh.
-- **Tips & flavor text:** baked into the binary from `assets/lang/<code>/`
-  (`tips.txt`, plus `pat.txt` / `feed.txt` for pat & feed reactions). Edit and
-  rebuild to make Haru say your own things.
+- **State (the save file):** `$XDG_STATE_HOME/haru/state.json` when `XDG_STATE_HOME` is set to an absolute path; otherwise the platform state or data directory (`~/.local/state/haru/state.json` on Linux, `~/Library/Application Support/cat.haru.haru/state.json` on macOS). It's plain JSON — read it, edit it, delete it to start fresh.
+- **Tips & flavor text:** baked into the binary from `crates/haru-core/assets/lang/<code>/` (`tips.txt`, plus `pat.txt` / `feed.txt` for pat & feed reactions). Edit and rebuild to make Haru say your own things.
 
 ## Build
 
 ```
-cargo build --release
+cargo build --release -p haru
 ./target/release/haru
+```
+
+With Nix:
+
+```
+nix build
+./result/bin/haru
 ```
 
 ## License

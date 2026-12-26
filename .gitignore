@@ -1,5 +1,13 @@
 /target
 .DS_Store
+.devenv*
+devenv.local.nix
+devenv.local.yaml
+.pre-commit-config.yaml
+.mcp.json
+.agents/plugins/devenv
+/result
+/result-*
 
 # ChatGPT / GPT exports (kept local, not published)
 *ChatGPT*
