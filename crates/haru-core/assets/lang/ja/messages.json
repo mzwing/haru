@@ -9,5 +9,21 @@
   "mood_waiting": "待ってる",
   "mood_happy": "ごきげん",
   "mood_purring": "ごろごろ",
-  "mood_spoiled": "あまえんぼう"
+  "mood_spoiled": "あまえんぼう",
+  "composer_placeholder": "このウィンドウについて Haru に聞く…",
+  "composer_steer_placeholder": "このターンに指示を送る…",
+  "vision_auto_label": "自動",
+  "vision_hd_label": "HD",
+  "vision_off_label": "オフ",
+  "status_thinking": "考え中…",
+  "status_running_tool": "ツール実行中…",
+  "status_waiting_approval": "確認待ち",
+  "status_cancelled": "キャンセル",
+  "menu_feed": "ごはんをあげる",
+  "menu_return_notch": "ノッチに戻る",
+  "menu_reset_session": "セッションをリセット",
+  "menu_quit": "終了",
+  "cache_label": "キャッシュ {rate}%",
+  "cache_low_hint": "キャッシュ命中率が 90% を下回りました。",
+  "no_agent_configured": "ACP エージェントが見つかりません。インストールするか config.toml に追加してください。"
 }

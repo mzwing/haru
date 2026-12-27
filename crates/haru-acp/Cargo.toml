@@ -1,0 +1,27 @@
+[package]
+name = "haru-acp"
+authors.workspace = true
+categories.workspace = true
+description.workspace = true
+edition.workspace = true
+keywords.workspace = true
+license.workspace = true
+publish.workspace = true
+readme = "../../README.md"
+repository.workspace = true
+version.workspace = true
+
+[dependencies]
+agent-client-protocol.workspace = true
+base64.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+tokio-util.workspace = true
+
+[lints]
+workspace = true

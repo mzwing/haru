@@ -1,5 +1,5 @@
 {
-  description = "A tiny cat living in your terminal.";
+  description = "A standalone spatial ACP desktop cat companion.";
 
   nixConfig = {
     extra-substituters = ["https://nix-cache.service.mzwing.eu.org"];

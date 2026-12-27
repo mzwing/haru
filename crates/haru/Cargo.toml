@@ -11,17 +11,40 @@ readme = "../../README.md"
 repository.workspace = true
 version.workspace = true
 
+[lib]
+name = "haru"
+path = "src/lib.rs"
+
 [[bin]]
 name = "haru"
 path = "src/main.rs"
 
 [dependencies]
+anyrender.workspace = true
+anyrender_vello.workspace = true
+blitz-dom.workspace = true
+blitz-html.workspace = true
+blitz-paint.workspace = true
+blitz-shell.workspace = true
 clap.workspace = true
+dioxus.workspace = true
+dioxus-native.workspace = true
+haru-acp.workspace = true
 haru-core.workspace = true
+haru-platform.workspace = true
 jiff.workspace = true
+parley.workspace = true
+peniko.workspace = true
+raw-window-handle.workspace = true
 sys-locale.workspace = true
+tokio.workspace = true
+vello.workspace = true
+winit.workspace = true
 
 [dev-dependencies]
+anyrender_vello_cpu.workspace = true
+blitz-traits.workspace = true
+png.workspace = true
 tempfile.workspace = true
 
 [lints]

@@ -29,6 +29,38 @@ pub struct Messages {
     pub mood_purring: String,
     /// Mood label for [`Mood::Spoiled`].
     pub mood_spoiled: String,
+    /// Default input placeholder for the inline composer.
+    pub composer_placeholder: String,
+    /// Input placeholder shown while steering an active turn.
+    pub composer_steer_placeholder: String,
+    /// Label for the delta-gated automatic screenshot mode.
+    pub vision_auto_label: String,
+    /// Label for the forced high-detail screenshot mode.
+    pub vision_hd_label: String,
+    /// Label for disabling window screenshots.
+    pub vision_off_label: String,
+    /// Status text while an agent turn is thinking.
+    pub status_thinking: String,
+    /// Status text while an agent turn is executing a tool.
+    pub status_running_tool: String,
+    /// Status text while waiting for a permission decision.
+    pub status_waiting_approval: String,
+    /// Status text after a turn is cancelled.
+    pub status_cancelled: String,
+    /// Context menu action to feed Haru.
+    pub menu_feed: String,
+    /// Context menu action to return Haru to the notch.
+    pub menu_return_notch: String,
+    /// Context menu action to reset the workspace ACP session.
+    pub menu_reset_session: String,
+    /// Context menu action to quit Haru.
+    pub menu_quit: String,
+    /// Template for the prompt cache hit-rate readout using `{rate}`.
+    pub cache_label: String,
+    /// Hint shown when post-warmup prompt cache hit rate falls below 90%.
+    pub cache_low_hint: String,
+    /// Message shown when no ACP agent is configured or found on `PATH`.
+    pub no_agent_configured: String,
 }
 
 impl Messages {
@@ -135,15 +167,15 @@ impl Catalog {
         pick(&self.tips)
     }
 
-    /// Returns a random pat flavor line, falling back to `"meow."` if `pat_flavors` is empty.
+    /// Returns a random pat reaction line, falling back to `"meow."` if `pat_flavors` is empty.
     #[must_use]
-    pub fn random_pat_flavor(&self) -> &'static str {
+    pub fn random_pat_reaction(&self) -> &'static str {
         pick(&self.pat_flavors)
     }
 
-    /// Returns a random feed flavor line, falling back to `"meow."` if `feed_flavors` is empty.
+    /// Returns a random feed reaction line, falling back to `"meow."` if `feed_flavors` is empty.
     #[must_use]
-    pub fn random_feed_flavor(&self) -> &'static str {
+    pub fn random_feed_reaction(&self) -> &'static str {
         pick(&self.feed_flavors)
     }
 }
@@ -220,6 +252,33 @@ mod tests {
                     "{}: status missing {token}",
                     pack.code
                 );
+            }
+            assert!(
+                messages.cache_label.contains("{rate}"),
+                "{}: cache_label missing {{rate}}",
+                pack.code
+            );
+            for (field, value) in [
+                ("composer_placeholder", &messages.composer_placeholder),
+                (
+                    "composer_steer_placeholder",
+                    &messages.composer_steer_placeholder,
+                ),
+                ("vision_auto_label", &messages.vision_auto_label),
+                ("vision_hd_label", &messages.vision_hd_label),
+                ("vision_off_label", &messages.vision_off_label),
+                ("status_thinking", &messages.status_thinking),
+                ("status_running_tool", &messages.status_running_tool),
+                ("status_waiting_approval", &messages.status_waiting_approval),
+                ("status_cancelled", &messages.status_cancelled),
+                ("menu_feed", &messages.menu_feed),
+                ("menu_return_notch", &messages.menu_return_notch),
+                ("menu_reset_session", &messages.menu_reset_session),
+                ("menu_quit", &messages.menu_quit),
+                ("cache_low_hint", &messages.cache_low_hint),
+                ("no_agent_configured", &messages.no_agent_configured),
+            ] {
+                assert!(!value.trim().is_empty(), "{}: {field} is empty", pack.code);
             }
         }
     }

@@ -9,5 +9,21 @@
   "mood_waiting": "等你来",
   "mood_happy": "开心",
   "mood_purring": "呼噜噜",
-  "mood_spoiled": "被宠坏了"
+  "mood_spoiled": "被宠坏了",
+  "composer_placeholder": "问问 Haru 这个窗口…",
+  "composer_steer_placeholder": "补充指令，调整当前回合…",
+  "vision_auto_label": "自动",
+  "vision_hd_label": "高清",
+  "vision_off_label": "关闭",
+  "status_thinking": "思考中…",
+  "status_running_tool": "正在运行工具…",
+  "status_waiting_approval": "等待确认",
+  "status_cancelled": "已取消",
+  "menu_feed": "喂 Haru",
+  "menu_return_notch": "回到刘海",
+  "menu_reset_session": "重置会话",
+  "menu_quit": "退出",
+  "cache_label": "缓存 {rate}%",
+  "cache_low_hint": "缓存命中率低于 90%。",
+  "no_agent_configured": "未找到 ACP 代理，请先安装或写入 config.toml。"
 }

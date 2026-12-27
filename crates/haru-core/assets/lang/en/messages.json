@@ -9,5 +9,21 @@
   "mood_waiting": "waiting",
   "mood_happy": "happy",
   "mood_purring": "purring",
-  "mood_spoiled": "spoiled"
+  "mood_spoiled": "spoiled",
+  "composer_placeholder": "Ask Haru about this window…",
+  "composer_steer_placeholder": "Steer this turn…",
+  "vision_auto_label": "Auto",
+  "vision_hd_label": "HD",
+  "vision_off_label": "Off",
+  "status_thinking": "Thinking…",
+  "status_running_tool": "Running tool…",
+  "status_waiting_approval": "Waiting for approval",
+  "status_cancelled": "Cancelled",
+  "menu_feed": "Feed Haru",
+  "menu_return_notch": "Return to notch",
+  "menu_reset_session": "Reset session",
+  "menu_quit": "Quit",
+  "cache_label": "Cache {rate}%",
+  "cache_low_hint": "Cache hit rate dropped below 90%.",
+  "no_agent_configured": "No ACP agent found. Install one or add it to config.toml."
 }

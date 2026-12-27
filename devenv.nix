@@ -1,4 +1,8 @@
-{pkgs, ...}: {
+{
+  pkgs,
+  lib,
+  ...
+}: {
   languages = {
     nix.enable = true;
     shell.enable = true;
@@ -13,7 +17,8 @@
         "rust-analyzer"
         "rust-src"
       ];
-      cranelift.enable = pkgs.stdenv.hostPlatform.isLinux;
+      # vello_cpu (fearless_simd) hits llvm.x86.sse2.psrl.w which panics under cranelift
+      cranelift.enable = false;
       mold.enable = pkgs.stdenv.hostPlatform.isLinux;
     };
   };
@@ -36,16 +41,30 @@
     clippy.enable = true;
   };
 
-  packages = with pkgs; [
-    actionlint
-    alejandra
-    cargo-nextest
-    cargo-pretty
-    crate2nix
-    deadnix
-    sccache
-    statix
-  ];
+  packages = with pkgs;
+    [
+      actionlint
+      alejandra
+      cargo-nextest
+      cargo-pretty
+      cargo-zigbuild
+      crate2nix
+      deadnix
+      python3
+      sccache
+      statix
+      tailwindcss_4
+    ]
+    ++ lib.optionals stdenv.hostPlatform.isLinux [
+      libxkbcommon
+      pkg-config
+      vulkan-loader
+      wayland
+      libx11
+      libxcursor
+      libxi
+      libxrandr
+    ];
 
   files = let
     mcpServers.devenv = {
@@ -62,6 +81,9 @@
     rustc --version
     cargo --version
     cargo nextest --version
+    cargo-zigbuild --version
+    tailwindcss --help >/dev/null
+    python3 --version
     sccache --version
     which cargo-pretty
     crate2nix --version

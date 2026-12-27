@@ -4,26 +4,110 @@ resolver = "3"
 
 [workspace.package]
 authors = ["HyacinthHaru", "mzwing"]
-categories = ["command-line-utilities"]
-description = "A tiny cat living in your terminal."
+categories = ["gui"]
+description = "A standalone spatial ACP desktop cat companion."
 edition = "2024"
-keywords = ["cli", "cat", "terminal", "ascii", "pet"]
+keywords = ["acp", "cat", "companion", "desktop", "dioxus"]
 license = "MIT"
 publish = false
 repository = "https://github.com/mzwing/haru"
 version = "1.0.3"
 
 [workspace.dependencies]
-clap = { version = "4", default-features = false, features = ["derive", "env", "error-context", "help", "std", "usage"] }
+agent-client-protocol = { version = "5.10", default-features = false, features = ["process", "unstable_token_usage"] }
+anyrender = { version = "0.6.1", default-features = false }
+anyrender_vello = { version = "0.6.2", default-features = false }
+anyrender_vello_cpu = { version = "0.8.1", default-features = false }
+base64 = { version = "0.22", default-features = false, features = ["std"] }
+blitz-dom = { version = "0.2.4", default-features = false, features = ["system_fonts"] }
+blitz-html = { version = "0.2.0", default-features = false }
+blitz-paint = { version = "0.2.1", default-features = false }
+blitz-shell = { version = "0.2.3", default-features = false }
+blitz-traits = { version = "0.2", default-features = false }
+block2 = { version = "0.6", default-features = false, features = ["std"] }
+clap = { version = "4", default-features = false, features = ["derive", "error-context", "help", "std", "usage"] }
+dioxus = { version = "0.7.10", default-features = false, features = ["document", "hooks", "html", "macro", "signals"] }
+dioxus-native = { version = "0.7.10", default-features = false, features = ["clipboard", "hot-reload", "html", "system-fonts"] }
 directories = "6"
 fastrand = "2"
+haru-acp = { path = "crates/haru-acp" }
 haru-core = { path = "crates/haru-core" }
+haru-platform = { path = "crates/haru-platform" }
 jiff = "1"
+libc = { version = "0.2", default-features = false, features = ["std"] }
+memmap2 = { version = "0.9", default-features = false }
+objc2 = { version = "0.6", default-features = false, features = ["std"] }
+objc2-app-kit = { version = "0.3", default-features = false, features = [
+    "std",
+    "block2",
+    "libc",
+    "objc2-core-foundation",
+    "NSApplication",
+    "NSColor",
+    "NSEvent",
+    "NSResponder",
+    "NSRunningApplication",
+    "NSScreen",
+    "NSTrackingArea",
+    "NSView",
+    "NSWindow",
+    "NSWorkspace",
+] }
+objc2-core-foundation = { version = "0.3", default-features = false, features = [
+    "std",
+    "CFArray",
+    "CFBase",
+    "CFDictionary",
+    "CFNumber",
+    "CFString",
+    "CFCGTypes",
+] }
+objc2-core-graphics = { version = "0.3", default-features = false, features = [
+    "std",
+    "CGBitmapContext",
+    "CGColorSpace",
+    "CGContext",
+    "CGDirectDisplay",
+    "CGEvent",
+    "CGEventSource",
+    "CGEventTypes",
+    "CGGeometry",
+    "CGImage",
+    "CGWindow",
+    "CGWindowLevel",
+] }
+objc2-foundation = { version = "0.3", default-features = false, features = [
+    "std",
+    "NSArray",
+    "NSEnumerator",
+    "NSError",
+    "NSGeometry",
+    "NSObject",
+    "NSString",
+] }
+objc2-screen-capture-kit = { version = "0.3", default-features = false, features = [
+    "std",
+    "block2",
+    "objc2-core-foundation",
+    "objc2-core-graphics",
+    "SCScreenshotManager",
+    "SCShareableContent",
+    "SCStream",
+] }
+parley = { version = "0.6", default-features = false }
+peniko = { version = "0.5.0", default-features = false }
+png = { version = "0.18", default-features = false }
+raw-window-handle = { version = "0.6", default-features = false }
 serde = { version = "1", default-features = false, features = ["derive", "std"] }
 serde_json = { version = "1", default-features = false, features = ["std"] }
 sys-locale = "0.3"
 tempfile = "3"
-thiserror = "2"
+thiserror = { version = "2", default-features = false, features = ["std"] }
+tokio = { version = "1", default-features = false, features = ["fs", "io-util", "macros", "process", "rt", "sync", "time"] }
+tokio-util = { version = "0.7", default-features = false, features = ["compat"] }
+toml = { version = "0.9", default-features = false, features = ["display", "parse", "serde", "std"] }
+vello = { version = "0.6.0", default-features = false }
+winit = { version = "0.30.11", default-features = false, features = ["rwh_06"] }
 
 [profile.dev]
 debug = "line-tables-only"
